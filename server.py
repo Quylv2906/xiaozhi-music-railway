@@ -3842,7 +3842,28 @@ HTML_WAZE_PAGE = """<!DOCTYPE html>
             const laneR = document.getElementById('vm-lane-right');
 
             const lowerInst = (inst || '').toLowerCase();
-            if (lowerInst.includes('trái') || lowerInst.includes('left')) {
+            if (lowerInst.includes('quay') || lowerInst.includes('uturn')) {
+                if (arrowEl) arrowEl.innerText = '↶';
+                if (laneL) { laneL.className = 'vm-lane-arrow active'; laneL.innerText = '↶'; }
+                if (laneM) { laneM.className = 'vm-lane-arrow'; laneM.innerText = '↑'; }
+                if (laneR) { laneR.className = 'vm-lane-arrow'; laneR.innerText = '↑'; }
+            } else if (lowerInst.includes('bùng binh') || lowerInst.includes('vòng xoay') ||
+                       lowerInst.includes('roundabout') || lowerInst.includes('rotary')) {
+                if (arrowEl) arrowEl.innerText = '↺';
+                if (laneL) { laneL.className = 'vm-lane-arrow'; laneL.innerText = '↰'; }
+                if (laneM) { laneM.className = 'vm-lane-arrow active'; laneM.innerText = '↺'; }
+                if (laneR) { laneR.className = 'vm-lane-arrow'; laneR.innerText = '↱'; }
+            } else if (lowerInst.includes('chếch trái') || lowerInst.includes('slight left')) {
+                if (arrowEl) arrowEl.innerText = '↖';
+                if (laneL) { laneL.className = 'vm-lane-arrow active'; laneL.innerText = '↖'; }
+                if (laneM) { laneM.className = 'vm-lane-arrow'; laneM.innerText = '↑'; }
+                if (laneR) { laneR.className = 'vm-lane-arrow'; laneR.innerText = '↑'; }
+            } else if (lowerInst.includes('chếch phải') || lowerInst.includes('slight right')) {
+                if (arrowEl) arrowEl.innerText = '↗';
+                if (laneL) { laneL.className = 'vm-lane-arrow'; laneL.innerText = '↑'; }
+                if (laneM) { laneM.className = 'vm-lane-arrow'; laneM.innerText = '↑'; }
+                if (laneR) { laneR.className = 'vm-lane-arrow active'; laneR.innerText = '↗'; }
+            } else if (lowerInst.includes('trái') || lowerInst.includes('left')) {
                 if (arrowEl) arrowEl.innerText = '↰';
                 if (laneL) { laneL.className = 'vm-lane-arrow active'; laneL.innerText = '↰'; }
                 if (laneM) { laneM.className = 'vm-lane-arrow'; laneM.innerText = '↑'; }
@@ -3852,11 +3873,6 @@ HTML_WAZE_PAGE = """<!DOCTYPE html>
                 if (laneL) { laneL.className = 'vm-lane-arrow'; laneL.innerText = '↑'; }
                 if (laneM) { laneM.className = 'vm-lane-arrow'; laneM.innerText = '↑'; }
                 if (laneR) { laneR.className = 'vm-lane-arrow active'; laneR.innerText = '↱'; }
-            } else if (lowerInst.includes('quay') || lowerInst.includes('uturn')) {
-                if (arrowEl) arrowEl.innerText = '↶';
-                if (laneL) { laneL.className = 'vm-lane-arrow active'; laneL.innerText = '↶'; }
-                if (laneM) { laneM.className = 'vm-lane-arrow'; laneM.innerText = '↑'; }
-                if (laneR) { laneR.className = 'vm-lane-arrow'; laneR.innerText = '↑'; }
             } else {
                 if (arrowEl) arrowEl.innerText = arrow || '↑';
                 if (laneL) { laneL.className = 'vm-lane-arrow'; laneL.innerText = '↰'; }
@@ -4135,7 +4151,8 @@ class YouTubeHandler(http.server.BaseHTTPRequestHandler):
             self.wfile.write(json.dumps({
                 'status': 'ok',
                 'service': 'Mochi YouTube Audio Bridge & Payment Soundbox',
-                'version': '2.0.0',
+                'version': '2.0.1-youtube-http',
+                'play_endpoint': '/play?q=<song>',
                 'payment_endpoints': ['/payment_test', '/webhook/sepay', '/api/payment_notify']
             }).encode('utf-8'))
             return
